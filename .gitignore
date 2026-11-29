@@ -32,6 +32,8 @@ profile.json
 
 .*.env
 .env
+/deploy/keycloak.env
+/deploy/keycloak-db.env
 *.env.dev
 *.env.local
 *.env.development
@@ -48,7 +50,6 @@ dist
 *.out.js
 *.out.refresh.js
 **/package-lock.json
-!keycloak/theme-app/package-lock.json
 build
 *.wat
 zig-out
