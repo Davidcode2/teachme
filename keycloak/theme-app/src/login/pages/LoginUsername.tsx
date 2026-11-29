@@ -2,6 +2,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { AuthShell } from "../components/AuthShell";
 import { LocaleSelect } from "../components/LocaleSelect";
+import { OrganisationSignup } from "../components/OrganisationSignup";
 import { FieldError } from "../components/formHelpers";
 
 type Props = {
@@ -21,7 +22,7 @@ export default function LoginUsername(props: Props) {
       : msgStr("email");
 
   return (
-    <AuthShell title={msg("loginAccountTitle")} topRight={<LocaleSelect kcContext={kcContext} />}>
+    <AuthShell title={msg(realm.name === "schreinerei" ? "doLogIn" : "loginAccountTitle")} topRight={<LocaleSelect kcContext={kcContext} />}>
       <form className="auth-form" action={url.loginAction} method="post">
         <label className="auth-field">
           <span className="auth-field__label">{usernameLabel}</span>
@@ -48,6 +49,7 @@ export default function LoginUsername(props: Props) {
           {msg("doLogIn")}
         </button>
       </form>
+      <OrganisationSignup clientId={kcContext.client.clientId} />
     </AuthShell>
   );
 }

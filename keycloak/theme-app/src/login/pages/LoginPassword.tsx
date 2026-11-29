@@ -2,6 +2,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { AuthShell } from "../components/AuthShell";
 import { LocaleSelect } from "../components/LocaleSelect";
+import { OrganisationSignup } from "../components/OrganisationSignup";
 import { PasswordField } from "../components/PasswordField";
 import { FieldError } from "../components/formHelpers";
 
@@ -40,6 +41,7 @@ export default function LoginPassword(props: Props) {
           {msg("doLogIn")}
         </button>
       </form>
+      <OrganisationSignup clientId={kcContext.client.clientId} />
     </AuthShell>
   );
 }
