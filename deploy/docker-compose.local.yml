@@ -31,19 +31,15 @@ services:
       - app-network
 
   keycloak:
-    build:
-      context: ./keycloak
-      dockerfile: dockerfile
-    image: keycloak_local
+    image: ${KEYCLOAK_RUNTIME_IMAGE:?Set KEYCLOAK_RUNTIME_IMAGE to a published Keycloak runtime digest}
     container_name: my_keycloak_local
-    env_file: "./keycloak/.env"
+    env_file: "${KEYCLOAK_ENV_FILE:-./keycloak.env}"
     ports:
-      - '8443:8443'
-      - '9000:9000'
-    command: 
-      - "start"
-      - "--optimized"
-      - "--hostname=localhost"
+      - '127.0.0.1:8082:8080'
+    depends_on:
+      - keycloak_db
+    networks:
+      - app-network
 
   keycloak_db:
     image: postgres
@@ -51,7 +47,9 @@ services:
     restart: always
     # set shared memory limit when using docker-compose
     shm_size: 128mb
-    env_file: "./keycloak/.db.env"
+    env_file: "${KEYCLOAK_DB_ENV_FILE:-./keycloak-db.env}"
+    networks:
+      - app-network
 
 volumes:
   assets:

@@ -34,8 +34,8 @@ The system consists of the following containers:
    - Entry point: `https://api.teachly.store`
    - See: [be/AGENTS.md](./be/AGENTS.md)
 
-3. **Identity Provider (keycloak/)** - Keycloak for authentication/authorization
-   - Entry point: `https://auth.teachly.store`
+3. **Identity Provider (external)** - Shared [Keycloak runtime](https://github.com/Davidcode2/keycloak-runtime)
+   - Entry point: `https://auth.jakob-lingel.dev`
 
 4. **Backend Database** - PostgreSQL for application data
    - Stores: users, materials, carts, transactions
@@ -238,9 +238,6 @@ teachme/
 │   │   └── ...
 │   └── AGENTS.md       # Backend-specific guidelines
 │
-├── keycloak/           # Keycloak configuration
-│   └── start-keycloak.sh
-│
 ├── deploy/             # Docker Compose deployments
 │   ├── docker-compose.yml
 │   └── reverse-proxy/
@@ -264,7 +261,7 @@ teachme/
 ### Local Development URLs
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:3000`
-- Keycloak: `http://localhost:8080`
+- Optional Compose Keycloak: `http://localhost:8082`
 
 ### API Proxy in Development
 The frontend uses Vite's dev server proxy for API calls during development. See `fe/vite.config.ts` for proxy configuration.
