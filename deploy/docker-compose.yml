@@ -40,7 +40,7 @@ services:
       - keycloak_db_data:/var/lib/postgresql/data
 
   keycloak:
-    image: ${KEYCLOAK_RUNTIME_IMAGE:?Set KEYCLOAK_RUNTIME_IMAGE to a published Keycloak runtime digest}
+    image: ${KEYCLOAK_RUNTIME_IMAGE:-ghcr.io/davidcode2/keycloak-runtime@sha256:5a23e9c7cfe2150064fa44dc90cecee13d074fb6ba0514c6d46fec16a4a67dcb}
     container_name: keycloak
     env_file: "${KEYCLOAK_ENV_FILE:-./keycloak.env}"
     ports:

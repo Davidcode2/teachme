@@ -147,8 +147,9 @@ Want to run TeachMe Marketplace on your local machine? Follow these steps:
 The Keycloak server and themes are maintained in
 [keycloak-runtime](https://github.com/Davidcode2/keycloak-runtime). For a local
 instance with either `deploy/docker-compose.yml` or
-`deploy/docker-compose.local.yml`, set `KEYCLOAK_RUNTIME_IMAGE` to a published
-image digest. Provide `deploy/keycloak.env` and `deploy/keycloak-db.env` outside
+`deploy/docker-compose.local.yml`, Compose uses a pinned public image.
+Override it with `KEYCLOAK_RUNTIME_IMAGE` if needed. Provide
+`deploy/keycloak.env` and `deploy/keycloak-db.env` outside
 version control (or point `KEYCLOAK_ENV_FILE` and `KEYCLOAK_DB_ENV_FILE` at your
 existing local files). Configure the local issuer at `http://localhost:8082`
 and point Keycloak at the Compose database service `keycloak_db`.
